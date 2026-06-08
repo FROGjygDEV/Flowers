@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flower Generator</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: black;
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+
+    .flower {
+        position: absolute;
+        transform-origin: center;
+        pointer-events: none;
+        animation: pop 0.25s ease-out;
+    }
+
+    @keyframes pop {
+        from {
+            transform: scale(0);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .hint {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-family: Arial, sans-serif;
+        opacity: 0.6;
+        font-size: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hint">Click anywhere 🌸</div>
+
+<script>
+const flowers = [
+    "🌹", // Rose
+    "🌷", // Tulip
+    "🌻", // Sunflower
+    "🌼", // Blossom
+    "💐", // Bouquet
+    "🏵️", // Rosette
+    "🪷", // Lotus
+    "🌺", // Hibiscus
+    "🌸", // Cherry Blossom
+    "🌱",
+    "🍀",
+    "🌿",
+    "☘️",
+    "🥀",
+    "🌹",
+    "🌻",
+    "🌼",
+    "🌷",
+    "🌺",
+    "🪷",
+    "🌸",
+    "🏵️",
+    "💮",
+    "🌾",
+    "🍃"
+];
+
+document.addEventListener("click", (e) => {
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    flower.textContent =
+        flowers[Math.floor(Math.random() * flowers.length)];
+
+    const size = Math.random() * 40 + 30;
+    const rotation = Math.random() * 360;
+
+    flower.style.left = `${e.clientX}px`;
+    flower.style.top = `${e.clientY}px`;
+    flower.style.fontSize = `${size}px`;
+    flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+
+    document.body.appendChild(flower);
+});
+</script>
+
+</body>
+</html>
